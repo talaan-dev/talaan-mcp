@@ -38,7 +38,7 @@ Try it locally: `cargo run --example demo` serves a sample directory at http://1
 
 ```toml
 [dependencies]
-talaan-mcp = { git = "https://github.com/talaan-dev/talaan-mcp", tag = "v0.3.0" }
+talaan-mcp = { git = "https://github.com/talaan-dev/talaan-mcp", tag = "v0.4.0" }
 ```
 
 License: Apache-2.0
