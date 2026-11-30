@@ -4,6 +4,17 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follow
 [Semantic Versioning](https://semver.org/).
 
+## [0.4.1] - 2026-12-01
+
+### Security
+- **talaan-core 0.4.7** (GHSA-g898-9h32-wpw2, High): a `search_entries` filter on `userPassword` no longer matches
+  anything, so the tool can't be used to read password hashes a character at a time. A regression test covers every
+  filter type, `userPassword;x`, a user and the API token, now and with `as_of`.
+
+### Changed
+- talaan-core and talaan-store-redb come from crates.io (they were git tags), so the crate builds with one
+  talaan-core.
+
 ## [0.4.0] - 2026-11-30
 
 ### Added

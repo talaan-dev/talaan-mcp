@@ -291,3 +291,40 @@ async fn reads_writes_and_history() {
             .is_some()
     );
 }
+
+/// HIGH-34 (GHSA-g898-9h32-wpw2): a filter on userPassword (any option) matches nothing through
+/// the search tool, for a user and for the admin token, now and as of a past change.
+#[tokio::test]
+async fn search_filters_never_match_passwords_now_or_in_the_past() {
+    let w = world();
+    let then = w.dir.store().head().unwrap().to_string();
+    let user = basic("alice", "secret123");
+    for auth in ["Bearer tok", user.as_str()] {
+        for f in [
+            "(userPassword=*)",
+            "(userPassword={*)",
+            "(userPassword>={)",
+            "(&(uid=alice)(userPassword=*))",
+            "(userPassword;x=*)",
+        ] {
+            for as_of in [None, Some(then.as_str())] {
+                let mut args = json!({ "filter": f });
+                if let Some(a) = as_of {
+                    args["as_of"] = json!(a);
+                }
+                let (_, v) = rpc(&w, false, auth, call("search_entries", args), None).await;
+                let r = &v["result"]["structuredContent"];
+                assert_eq!(r["count"], 0, "{auth} {f} {as_of:?}: {v}");
+            }
+        }
+    }
+    let (_, v) = rpc(
+        &w,
+        false,
+        &user,
+        call("search_entries", json!({ "filter": "(uid=alice)" })),
+        None,
+    )
+    .await;
+    assert_eq!(v["result"]["structuredContent"]["count"], 1);
+}
