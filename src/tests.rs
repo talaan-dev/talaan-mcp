@@ -303,7 +303,9 @@ async fn search_filters_never_match_passwords_now_or_in_the_past() {
         for f in [
             "(userPassword=*)",
             "(userPassword={*)",
+            "(userPassword=secret123)",
             "(userPassword>={)",
+            "(userPassword<={ZZZ)",
             "(&(uid=alice)(userPassword=*))",
             "(userPassword;x=*)",
         ] {
