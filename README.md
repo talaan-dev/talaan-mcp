@@ -40,7 +40,7 @@ Try it locally: `cargo run --example demo` serves a sample directory at http://1
 
 ```toml
 [dependencies]
-talaan-mcp = "0.4.1"
+talaan-mcp = "0.4"
 ```
 
 License: Apache-2.0
